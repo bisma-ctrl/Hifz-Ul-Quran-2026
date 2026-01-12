@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hifz ul Quran Competition 2026 - Registration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e7e34 0%, #28a745 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e7e34 0%, #28a745 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .form-content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: #1e7e34;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-number {
+            background: #1e7e34;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .required {
+            color: #dc3545;
+            margin-left: 3px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #1e7e34;
+            box-shadow: 0 0 0 3px rgba(30, 126, 52, 0.1);
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-option:hover {
+            border-color: #1e7e34;
+            background: #f8f9fa;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            cursor: pointer;
+            accent-color: #1e7e34;
+        }
+
+        .radio-option.selected {
+            border-color: #1e7e34;
+            background: #e8f5e9;
+        }
+
+        .para-inputs {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #1e7e34;
+        }
+
+        .para-inputs h3 {
+            color: #1e7e34;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .para-input-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 15px;
+        }
+
+        .para-number {
+            background: #1e7e34;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .para-input-row input {
+            flex: 1;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #1e7e34 0%, #28a745 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(30, 126, 52, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 126, 52, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .success-message {
+            background: #d4edda;
+            border: 2px solid #c3e6cb;
+            color: #155724;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .sub-options {
+            margin-top: 20px;
+            padding: 20px;
+            background: #fff3cd;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .sub-options h4 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .form-content {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .para-input-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Hifz ul Quran Competition 2026 – Registration Form</h1>
+        </div>
+
+        <div class="form-content">
+            <form id="registrationForm">
+                <!-- Section 1: Basic Information -->
+                <div class="section">
+                    <div class="section-title">
+                        <span class="section-number">1</span>
+                        Basic Information
+                    </div>
+
+                    <div class="form-group">
+                        <label>Student Full Name <span class="required">*</span></label>
+                        <input type="text" name="studentName" required placeholder="Enter student full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Father's Name <span class="required">*</span></label>
+                        <input type="text" name="fatherName" required placeholder="Enter father's name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Student Age <span class="required">*</span></label>
+                        <input type="number" name="studentAge" required placeholder="Enter age" min="5" max="20">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Grade / Class <span class="required">*</span></label>
+                        <input type="text" name="grade" required placeholder="Enter grade/class">
+                    </div>
+
+                    <div class="form-group">
+                        <label>School Branch <span class="required">*</span></label>
+                        <input type="text" name="schoolBranch" required placeholder="Enter school branch">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Contact Number <span class="required">*</span></label>
+                        <input type="tel" name="phone" required placeholder="+968 XXXX XXXX">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email (if available)</label>
+                        <input type="email" name="email" placeholder="your.email@example.com">
+                    </div>
+                </div>
+
+                <!-- Section 2: Category Selection -->
+                <div class="section">
+                    <div class="section-title">
+                        <span class="section-number">2</span>
+                        Category Selection
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Category <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="category" value="category1" required>
+                                <span>Category 1 – Hifz (Full Quran)</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="category" value="category2" required>
+                                <span>Category 2 – Juzz/Para (5, 10, 15)</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="category" value="category3" required>
+                                <span>Category 3 – Selected Surahs OR 30th Para</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="category" value="category4" required>
+                                <span>Category 4 – Recitation (Tilawat only)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Para Selection (appears only for Category 2) -->
+                <div class="section hidden" id="paraSection">
+                    <div class="section-title">
+                        <span class="section-number">3</span>
+                        Para/Juzz Selection
+                    </div>
+
+                    <div class="form-group">
+                        <label>How many Paras? <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-option para-count-option">
+                                <input type="radio" name="paraCount" value="5">
+                                <span>5 Paras</span>
+                            </label>
+                            <label class="radio-option para-count-option">
+                                <input type="radio" name="paraCount" value="10">
+                                <span>10 Paras</span>
+                            </label>
+                            <label class="radio-option para-count-option">
+                                <input type="radio" name="paraCount" value="15">
+                                <span>15 Paras</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="paraInputsContainer" class="hidden"></div>
+                </div>
+
+                <!-- Section 4: Category 3 Sub-options (appears only for Category 3) -->
+                <div class="section hidden" id="category3Section">
+                    <div class="section-title">
+                        <span class="section-number">3</span>
+                        Recitation Selection
+                    </div>
+
+                    <div class="form-group">
+                        <label>Choose your option <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-option category3-option">
+                                <input type="radio" name="category3Type" value="30thpara">
+                                <span>30th Para (Juzz Amma)</span>
+                            </label>
+                            <label class="radio-option category3-option">
+                                <input type="radio" name="category3Type" value="selectedsurahs">
+                                <span>Selected Surahs (Al-Kahf, Ya-Sin, Al-Waqiah)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Sub-section for Selected Surahs -->
+                    <div id="surahSelectionContainer" class="hidden sub-options">
+                        <h4>Select which Surahs you will recite:</h4>
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; margin-bottom: 10px;">
+                                <input type="checkbox" name="surah" value="alkahf" style="width: auto; margin-right: 10px;">
+                                <span>Surah Al-Kahf (The Cave)</span>
+                            </label>
+                            <label style="display: flex; align-items: center; margin-bottom: 10px;">
+                                <input type="checkbox" name="surah" value="yasin" style="width: auto; margin-right: 10px;">
+                                <span>Surah Ya-Sin</span>
+                            </label>
+                            <label style="display: flex; align-items: center; margin-bottom: 10px;">
+                                <input type="checkbox" name="surah" value="alwaqiah" style="width: auto; margin-right: 10px;">
+                                <span>Surah Al-Waqiah (The Inevitable)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn">Submit Registration</button>
+            </form>
+
+            <div id="successMessage" class="success-message hidden">
+                ✅ Registration submitted successfully! We'll contact you soon.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('registrationForm');
+        const categoryRadios = document.querySelectorAll('input[name="category"]');
+        const paraSection = document.getElementById('paraSection');
+        const category3Section = document.getElementById('category3Section');
+        const paraCountOptions = document.querySelectorAll('.para-count-option');
+        const category3Options = document.querySelectorAll('.category3-option');
+        const paraInputsContainer = document.getElementById('paraInputsContainer');
+        const surahSelectionContainer = document.getElementById('surahSelectionContainer');
+        const category3TypeRadios = document.querySelectorAll('input[name="category3Type"]');
+
+        // Handle category selection
+        categoryRadios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                // Remove selected class from all category options
+                document.querySelectorAll('.radio-option').forEach(opt => {
+                    if (opt.querySelector('input[name="category"]')) {
+                        opt.classList.remove('selected');
+                    }
+                });
+                
+                // Add selected class to chosen option
+                this.closest('.radio-option').classList.add('selected');
+
+                // Hide all sections first
+                paraSection.classList.add('hidden');
+                category3Section.classList.add('hidden');
+                paraInputsContainer.innerHTML = '';
+                paraInputsContainer.classList.add('hidden');
+                surahSelectionContainer.classList.add('hidden');
+
+                // Show relevant section
+                if (this.value === 'category2') {
+                    paraSection.classList.remove('hidden');
+                } else if (this.value === 'category3') {
+                    category3Section.classList.remove('hidden');
+                }
+            });
+        });
+
+        // Handle para count selection
+        paraCountOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                const radio = this.querySelector('input[type="radio"]');
+                radio.checked = true;
+                
+                paraCountOptions.forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                
+                const count = parseInt(radio.value);
+                generateParaInputs(count);
+            });
+        });
+
+        // Handle category 3 type selection
+        category3Options.forEach(option => {
+            option.addEventListener('click', function() {
+                const radio = this.querySelector('input[type="radio"]');
+                radio.checked = true;
+                
+                category3Options.forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                
+                // Show surah selection if Selected Surahs is chosen
+                if (radio.value === 'selectedsurahs') {
+                    surahSelectionContainer.classList.remove('hidden');
+                } else {
+                    surahSelectionContainer.classList.add('hidden');
+                }
+            });
+        });
+
+        // Generate para input fields
+        function generateParaInputs(count) {
+            paraInputsContainer.innerHTML = '';
+            paraInputsContainer.classList.remove('hidden');
+
+            const title = document.createElement('h3');
+            title.textContent = `Enter ${count} Para Numbers or Names`;
+            paraInputsContainer.appendChild(title);
+
+            const helpText = document.createElement('p');
+            helpText.style.color = '#666';
+            helpText.style.marginBottom = '20px';
+            helpText.style.fontSize = '14px';
+            helpText.textContent = 'Enter Para number (1-30) or traditional name (e.g., Alif Lam Mim, Tabarak)';
+            paraInputsContainer.appendChild(helpText);
+
+            for (let i = 1; i <= count; i++) {
+                const row = document.createElement('div');
+                row.className = 'para-input-row';
+
+                const number = document.createElement('div');
+                number.className = 'para-number';
+                number.textContent = i;
+
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.name = `para${i}`;
+                input.placeholder = `Para ${i} - Enter number or name`;
+                input.required = true;
+
+                row.appendChild(number);
+                row.appendChild(input);
+                paraInputsContainer.appendChild(row);
+            }
+        }
+
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Collect form data
+            const formData = new FormData(form);
+            const data = {};
+            
+            // Collect regular fields
+            for (let [key, value] of formData.entries()) {
+                if (key === 'surah') {
+                    if (!data.surahs) data.surahs = [];
+                    data.surahs.push(value);
+                } else {
+                    data[key] = value;
+                }
+            }
+
+            console.log('Form Data:', data);
+
+            // Show success message
+            form.style.display = 'none';
+            document.getElementById('successMessage').classList.remove('hidden');
+
+            // Here you would send data to your backend
+            // Example: fetch('/api/submit', { method: 'POST', body: JSON.stringify(data) })
+        });
+    </script>
+</body>
+</html>
